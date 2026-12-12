@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<!--
+  MAVROS 版位置指令桥：/planning/pos_cmd -> /mavros/setpoint_position/local
+
+  与 px4_control（直连数传）二选一，不要同时启动，否则两路 setpoint 会互相打架。
+
+  用法（需先启动 mavros）：
+    roslaunch mavros px4.launch fcu_url:=/dev/ttyUSB0:57600
+    roslaunch pos_bridge pos_bridge.launch
+-->
+<launch>
+  <arg name="cmd_topic"  default="/planning/pos_cmd"/>
+  <arg name="mavros_topic" default="/mavros/setpoint_position/local"/>
+
+  <node pkg="pos_bridge" type="bridge" name="pos_bridge" output="screen">
+    <remap from="/planning/pos_cmd" to="$(arg cmd_topic)"/>
+    <remap from="/mavros/setpoint_position/local" to="$(arg mavros_topic)"/>
+  </node>
+</launch>

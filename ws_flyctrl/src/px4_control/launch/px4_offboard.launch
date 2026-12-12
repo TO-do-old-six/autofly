@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<!--
+  PX4 Offboard 控制节点（直连数传版，不经过 mavros）
+
+  作用：订阅 EGO-Planner 轨迹服务器发出的 quadrotor_msgs/PositionCommand，
+        转成 MAVLink set_position_target_local_ned 通过串口数传直发飞控，
+        并按 1Hz 发送机载计算机心跳，让 PX4 愿意保持 OFFBOARD。
+
+  用法：
+    roslaunch px4_control px4_offboard.launch serial_port:=/dev/ttyUSB0 baud_rate:=57600
+-->
+<launch>
+  <arg name="serial_port" default="/dev/ttyUSB0" doc="数传串口设备"/>
+  <arg name="baud_rate"   default="57600"      doc="串口波特率（USB 数传常见 57600）"/>
+  <arg name="ego_topic"   default="/planning/pos_cmd" doc="EGO-Planner 位置指令话题"/>
+
+  <node pkg="px4_control" type="pose_control" name="ego2px4_offboard" output="screen" required="true">
+    <param name="serial_port" value="$(arg serial_port)"/>
+    <param name="baud_rate"   value="$(arg baud_rate)" type="int"/>
+    <param name="ego_topic"   value="$(arg ego_topic)"/>
+  </node>
+</launch>

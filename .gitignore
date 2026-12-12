@@ -1,0 +1,48 @@
+# ---- 编译产物（catkin_make / colcon）----
+build/
+devel/
+install/
+logs/
+log/
+.catkin_workspace
+*.egg-info/
+compile_commands.json
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+.venv/
+.venv-*/
+venv/
+.pytest_cache/
+
+# ---- C/C++ / 编译中间文件 ----
+*.o
+*.a
+*.so
+*.so.*
+*.lo
+*.d
+*.gch
+
+# ---- 运行时产物 ----
+*.bag
+*.tlog
+*.raw
+*.lvx
+*.pcd
+PCD/
+*.log
+core.*
+*.py~
+
+# ---- 编辑器 / 系统 ----
+.vscode/
+.idea/
+.DS_Store
+*.swp
+
+# ---- 大体积第三方素材（保留源码即可）----
+*.pdf
+*.gif
+*.xlsx

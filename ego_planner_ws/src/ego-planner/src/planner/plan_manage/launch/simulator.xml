@@ -1,0 +1,17 @@
+<launch>
+  <arg name="init_x" value="-18.0"/>
+  <arg name="init_y" value="0.0"/>
+  <arg name="init_z" value="0.0"/> 
+  <arg name="obj_num" value="1" />
+  <arg name="map_size_x_"/>
+  <arg name="map_size_y_"/>
+  <arg name="map_size_z_"/>
+  <arg name="c_num"/>
+  <arg name="p_num"/>
+  <arg name="min_dist"/>
+  <arg name="odometry_topic"/>
+
+  <!-- There are two kinds of maps you can choose, just comment out the one you don’t need like the follow. Have a try. /-->
+
+
+</launch>
