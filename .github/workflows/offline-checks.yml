@@ -1,0 +1,42 @@
+name: offline-checks
+
+# 说明：本仓库的完整系统需要 Ubuntu + ROS Noetic + 真实硬件才能跑，
+# 但「逻辑是否自洽」可以完全离线验证，因此 CI 只跑这部分：
+#   1. 静态逻辑校验（launch/CMake/消息/话题链路）
+#   2. 单元测试（PX4 模式编解码等）
+#   3. 无硬件 Offboard 回环（假 PX4 + 真实 MAVLink 收发）
+#
+# 实机编译/飞行请按 docs/RUNBOOK.md 在机载电脑上执行。
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: 安装测试依赖
+        run: python -m pip install --upgrade pip pymavlink
+
+      - name: 静态逻辑校验
+        run: python tools/verify_logic.py --report docs/VERIFICATION.md
+
+      - name: 单元测试 + Offboard 回环
+        run: python -m unittest discover -s tools/tests -v
+
+      - name: 保留校验报告
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verification-report
+          path: docs/VERIFICATION.md
+          if-no-files-found: warn
