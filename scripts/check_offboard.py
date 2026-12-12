@@ -78,8 +78,8 @@ def main(argv=None):
     ap.add_argument("--rate", type=float, default=10.0, help="setpoint 发送频率(Hz)")
     ap.add_argument("--no-heartbeat", action="store_true",
                     help="不发送地面站心跳（默认会发，PX4 需要它维持链路）")
-    ap.add_argument("--stop-on-offboard", action="store_true", default=True,
-                    help="进入 OFFBOARD 后退出（默认行为）")
+    ap.add_argument("--stay", action="store_true",
+                    help="进入 OFFBOARD 后继续发送 setpoint（默认会自动退出并返回 0）")
     args = ap.parse_args(argv)
 
     print("连接 %s ..." % args.conn)
@@ -143,7 +143,7 @@ def main(argv=None):
                     offboard = True
                     print("🎉 成功！电脑通过 %s 把飞控切进了 OFFBOARD" % args.conn)
                     print("   （真机上红灯常亮通常是没 GPS 的正常现象，与 OFFBOARD 无关）")
-                    if args.stop_on_offboard:
+                    if not args.stay:
                         return 0
 
             time.sleep(period)

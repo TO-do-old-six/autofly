@@ -199,7 +199,6 @@ class Package(object):
 RE_TARGET = re.compile(r"^\s*(?:add_executable|add_library|add_nodelet)\s*\(\s*([\w\-\$\{\}]+)", re.M)
 RE_CATKIN_COMPONENT = re.compile(r"find_package\s*\(\s*catkin\s+(?:REQUIRED\s+)?COMPONENTS([^)]*)\)", re.S)
 RE_CLASS_DECL = re.compile(r"^\s*(?:class|struct)\s+([A-Z]\w*)", re.M)
-RE_SRV = re.compile(r"^\s*[\w\[\]]+\s+(\w+)\s*$")
 RE_TYPEDEF = re.compile(r"typedef[^;]*?\b([A-Z]\w*)\s*;", re.S)
 
 

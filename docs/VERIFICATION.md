@@ -1,6 +1,6 @@
 # 逻辑验证报告
 
-> 由 `tools/verify_logic.py` 自动生成，生成时间：2026-12-11 23:43:44
+> 由 `tools/verify_logic.py` 自动生成，生成时间：2026-12-11 23:45:06
 
 校验对象：本仓库全部源码 / launch / CMakeLists / package.xml。
 校验方式：静态解析 + roslaunch include/arg/remap 展开 + 话题闭环推导（不依赖 ROS 与硬件）。
